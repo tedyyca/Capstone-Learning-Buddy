@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Learning Management System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #0C1425 0%, #646B7A 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .dashboard {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 6px rgba(12, 20, 37, 0.1);
+        }
+        
+        .header h1 {
+            color: #0C1425;
+            margin-bottom: 10px;
+            font-size: 32px;
+        }
+        
+        .header p {
+            color: #646B7A;
+            font-size: 16px;
+        }
+        
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .stat-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 6px rgba(12, 20, 37, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 12px rgba(12, 20, 37, 0.15);
+        }
+        
+        .stat-card h3 {
+            color: #646B7A;
+            margin: 0 0 15px 0;
+            font-size: 14px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .stat-card .value {
+            font-size: 42px;
+            font-weight: bold;
+            background: linear-gradient(135deg, #0C1425 0%, #646B7A 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .stat-card .label {
+            color: #848C94;
+            font-size: 12px;
+            margin-top: 5px;
+        }
+        
+        .content-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .content-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 6px rgba(12, 20, 37, 0.1);
+        }
+        
+        .content-card h2 {
+            color: #0C1425;
+            margin-bottom: 20px;
+            font-size: 24px;
+        }
+        
+        .activity-item {
+            padding: 15px 0;
+            border-bottom: 1px solid #CDD1D9;
+        }
+        
+        .activity-item:last-child {
+            border-bottom: none;
+        }
+        
+        .activity-item h4 {
+            color: #0C1425;
+            margin-bottom: 5px;
+            font-size: 16px;
+        }
+        
+        .activity-item p {
+            color: #848C94;
+            font-size: 14px;
+        }
+        
+        .progress-bar {
+            height: 8px;
+            background: #CDD1D9;
+            border-radius: 4px;
+            overflow: hidden;
+            margin-top: 10px;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(135deg, #0C1425 0%, #646B7A 100%);
+            border-radius: 4px;
+            transition: width 0.3s ease;
+        }
+        
+        .quick-stat {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #CDD1D9;
+        }
+        
+        .quick-stat:last-child {
+            border-bottom: none;
+        }
+        
+        .quick-stat-label {
+            color: #646B7A;
+            font-size: 14px;
+        }
+        
+        .quick-stat-value {
+            color: #0C1425;
+            font-weight: 600;
+            font-size: 18px;
+        }
+        
+        @media (max-width: 768px) {
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .stats {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard">
+        <div class="header">
+            <h1>📊 Learning Management Dashboard</h1>
+            <p>Selamat datang di dashboard pembelajaran Dicoding</p>
+        </div>
+        
+        <div class="stats">
+            <div class="stat-card">
+                <h3>Total Students</h3>
+                <div class="value">271</div>
+                <div class="label">Active learners</div>
+            </div>
+            
+            <div class="stat-card">
+                <h3>Active Courses</h3>
+                <div class="value">75</div>
+                <div class="label">Across all paths</div>
+            </div>
+            
+            <div class="stat-card">
+                <h3>Learning Paths</h3>
+                <div class="value">13</div>
+                <div class="label">Career tracks</div>
+            </div>
+            
+            <div class="stat-card">
+                <h3>Completion Rate</h3>
+                <div class="value">68%</div>
+                <div class="label">Average progress</div>
+            </div>
+        </div>
+        
+        <div class="content-grid">
+            <div class="content-card">
+                <h2>📈 Recent Activity</h2>
+                
+                <div class="activity-item">
+                    <h4>Sari Kusuma completed "Belajar Android Jetpack Pro"</h4>
+                    <p>2 hours ago • Android Developer Path</p>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 100%"></div>
+                    </div>
+                </div>
+                
+                <div class="activity-item">
+                    <h4>Dina Wijaya started "Belajar Membuat Aplikasi Android"</h4>
+                    <p>5 hours ago • Android Developer Path</p>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 8%"></div>
+                    </div>
+                </div>
+                
+                <div class="activity-item">
+                    <h4>Hana Pratama submitted final project</h4>
+                    <p>1 day ago • AI Engineer Path</p>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 95%"></div>
+                    </div>
+                </div>
+                
+                <div class="activity-item">
+                    <h4>Irfan Santoso achieved "Machine Learning Master"</h4>
+                    <p>2 days ago • Data Scientist Path</p>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 100%"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="content-card">
+                <h2>📊 Quick Stats</h2>
+                
+                <div class="quick-stat">
+                    <span class="quick-stat-label">Most Popular Path</span>
+                    <span class="quick-stat-value">Android Dev</span>
+                </div>
+                
+                <div class="quick-stat">
+                    <span class="quick-stat-label">Avg. Study Time</span>
+                    <span class="quick-stat-value">4.5 hrs</span>
+                </div>
+                
+                <div class="quick-stat">
+                    <span class="quick-stat-label">Certificates Issued</span>
+                    <span class="quick-stat-value">89</span>
+                </div>
+                
+                <div class="quick-stat">
+                    <span class="quick-stat-label">New Students (Week)</span>
+                    <span class="quick-stat-value">23</span>
+                </div>
+                
+                <div class="quick-stat">
+                    <span class="quick-stat-label">Course Completion</span>
+                    <span class="quick-stat-value">156</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="content-card">
+            <h2>🎓 Popular Learning Paths</h2>
+            
+            <div class="activity-item">
+                <h4>Android Developer</h4>
+                <p>6 courses • 540 hours • 87 students enrolled</p>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 87%"></div>
+                </div>
+            </div>
+            
+            <div class="activity-item">
+                <h4>AI Engineer</h4>
+                <p>6 courses • 450 hours • 72 students enrolled</p>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 72%"></div>
+                </div>
+            </div>
+            
+            <div class="activity-item">
+                <h4>Web Developer</h4>
+                <p>5 courses • 316 hours • 65 students enrolled</p>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 65%"></div>
+                </div>
+            </div>
+            
+            <div class="activity-item">
+                <h4>Data Scientist</h4>
+                <p>7 courses • 412 hours • 58 students enrolled</p>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 58%"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- EMBED CHATBOT -->
+    <script src="/static/js/chatbot-embed.js"></script>
+</body>
+</html>
